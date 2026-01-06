@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "macOS 26 Theme",
+  "version": "1.0",
+  "description": "A futuristic macOS 26 style new tab page.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "bookmarks"
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
+}

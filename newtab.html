@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wallpaper"></div>
+
+    <div class="top-bar">
+        <div class="left-section">
+            <div class="apple-logo"></div>
+            <div class="menu-item app-link" data-url="https://drive.google.com/drive/computers"><strong>Finder</strong>
+            </div>
+            <div class="menu-item app-link" data-url="chrome://bookmarks">Bookmarks</div>
+            <div class="menu-item app-link" data-url="https://mail.google.com">Gmail</div>
+            <div class="menu-item app-link" data-url="https://leetcode.com">LeetCode</div>
+            <div class="menu-item app-link" data-url="https://github.com">GitHub</div>
+            <div class="menu-item app-link" data-url="https://discord.com/app">Discord</div>
+        </div>
+        <div class="right-section">
+            <div class="battery-status">
+                <span id="battery-level">100%</span>
+                <div class="battery-icon">
+                    <div class="battery-level-indicator" id="battery-indicator"></div>
+                </div>
+            </div>
+            <div class="status-item icon-control-center"></div>
+            <div class="status-item icon-wifi"></div>
+            <div class="status-item icon-search"></div>
+            <div class="status-item icon-settings-top" id="top-settings-toggle">⚙️</div>
+            <div class="status-item clock" id="clock">Mon Jan 5 12:00 PM</div>
+        </div>
+    </div>
+
+    <!-- Desktop Search Widget -->
+    <div class="desktop-search-container">
+        <span class="search-icon">G</span>
+        <input type="text" id="desktop-search-input" placeholder="Search Google">
+    </div>
+
+    <!-- Todo Widget -->
+    <div class="todo-widget hidden" id="todo-widget">
+        <div class="todo-header">
+            <div class="todo-date-nav">
+                <button id="todo-prev-date">◀</button>
+                <span id="todo-current-date">Today</span>
+                <button id="todo-next-date">▶</button>
+            </div>
+            <button id="todo-add-btn" class="todo-add-btn">+</button>
+        </div>
+        <div class="todo-list" id="todo-list">
+            <!-- Tasks injected here -->
+        </div>
+        <div class="todo-input-container hidden" id="todo-input-container">
+            <input type="text" id="todo-new-input" placeholder="Add a task...">
+        </div>
+    </div>
+
+    <div class="dock-container">
+        <div class="dock">
+            <div class="dock-item" data-title="Finder" id="dock-finder">
+                <div class="icon finder"></div>
+            </div>
+            <div class="dock-item" data-title="Launchpad" id="dock-launchpad">
+                <div class="icon launchpad"></div>
+            </div>
+            <div class="dock-item" data-title="Safari" data-url="https://www.google.com">
+                <div class="icon safari"></div>
+            </div>
+            <div class="dock-item" data-title="Mail" data-url="https://mail.google.com">
+                <div class="icon mail"></div>
+            </div>
+            <div class="dock-item" data-title="Calendar" data-url="https://calendar.google.com">
+                <div class="icon calendar"></div>
+            </div>
+            <div class="dock-item" data-title="YouTube" data-url="https://youtube.com">
+                <div class="icon youtube"></div>
+            </div>
+            <div class="dock-item" data-title="YouTube Music" data-url="https://music.youtube.com">
+                <div class="icon ytmusic"></div>
+            </div>
+            <div class="dock-item" data-title="WhatsApp" data-url="https://web.whatsapp.com">
+                <div class="icon whatsapp"></div>
+            </div>
+            <div class="dock-item" data-title="Telegram" data-url="https://web.telegram.org">
+                <div class="icon telegram"></div>
+            </div>
+            <div class="dock-item" data-title="Discord" data-url="https://discord.com/app">
+                <div class="icon discord"></div>
+            </div>
+            <div class="dock-item" data-title="ChatGPT" data-url="https://chat.openai.com">
+                <div class="icon chatgpt"></div>
+            </div>
+            <div class="dock-item" data-title="Gemini" data-url="https://gemini.google.com">
+                <div class="icon gemini"></div>
+            </div>
+            <div class="dock-separator"></div>
+            <div class="dock-item" data-title="Spotlight" id="dock-spotlight">
+                <div class="icon spotlight"></div>
+            </div>
+            <div class="dock-item" data-title="Theme" id="dock-theme">
+                <div class="icon theme-toggle"></div>
+            </div>
+            <div class="dock-separator"></div>
+            <div class="dock-item" data-title="Settings" id="dock-settings">
+                <div class="icon settings"></div>
+            </div>
+            <div class="dock-item" data-title="Trash">
+                <div class="icon trash"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spotlight Overlay -->
+    <div id="spotlight-overlay" class="spotlight-overlay hidden">
+        <div class="spotlight-bar">
+            <span class="spotlight-icon">🔍</span>
+            <input type="text" id="spotlight-input" placeholder="Spotlight Search">
+        </div>
+        <div id="spotlight-results" class="spotlight-results hidden">
+            <!-- Results injected here -->
+        </div>
+    </div>
+
+    <!-- Finder Window -->
+    <div id="finder-window" class="finder-window hidden">
+        <div class="sidebar-glass-blur"></div>
+        <div class="window-sidebar">
+            <div class="window-controls">
+                <div class="traffic-light red" id="btn-close"></div>
+                <div class="traffic-light yellow" id="btn-minimize"></div>
+                <div class="traffic-light green" id="btn-maximize"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Favorites</div>
+                <div class="sidebar-item active">
+                    <span class="sidebar-icon">🏠</span> All Bookmarks
+                </div>
+                <div class="sidebar-item">
+                    <span class="sidebar-icon">⭐️</span> Favorites Bar
+                </div>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="window-toolbar">
+                <div class="window-title">Bookmarks</div>
+            </div>
+            <div class="bookmarks-grid" id="bookmarks-container">
+                <!-- Bookmarks injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Window -->
+    <div id="settings-window" class="settings-window hidden">
+        <div class="sidebar-glass-blur"></div>
+        <div class="window-sidebar">
+            <div class="window-controls">
+                <div class="traffic-light red" id="btn-close-settings"></div>
+                <div class="traffic-light yellow"></div>
+                <div class="traffic-light green"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-item active" data-section="profile">Profile</div>
+                <div class="sidebar-item" data-section="general">General</div>
+                <div class="sidebar-item" data-section="display">Display</div>
+                <!-- <div class="sidebar-item">Sound</div> -->
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="window-toolbar">
+                <div class="window-title" id="settings-title">Profile</div>
+            </div>
+            <div class="settings-main-content">
+
+                <!-- Auth Section -->
+                <div id="settings-section-auth" class="settings-section">
+                    <div class="auth-container">
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" id="tab-login">Login</button>
+                            <button class="auth-tab" id="tab-signup">Sign Up</button>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="login-form" class="auth-form-premium">
+                            <div class="mac-input-group">
+                                <label>Username</label>
+                                <input type="text" id="login-name" required placeholder="Enter username">
+                            </div>
+                            <div class="mac-input-group">
+                                <label>Password</label>
+                                <input type="password" id="login-password" required placeholder="Enter password">
+                            </div>
+                            <button type="submit" class="mac-primary-btn full-width">Login</button>
+                        </form>
+
+                        <!-- Signup Form -->
+                        <form id="signup-form" class="auth-form-premium hidden">
+                            <div class="mac-input-group">
+                                <label>Username</label>
+                                <input type="text" id="signup-name" required placeholder="Choose a username">
+                            </div>
+                            <div class="mac-input-group">
+                                <label>Profession</label>
+                                <input type="text" id="signup-profession" placeholder="e.g. Designer, Engineer">
+                            </div>
+                            <div class="mac-input-group">
+                                <label>Avatar URL</label>
+                                <input type="url" id="signup-avatar" placeholder="https://...">
+                            </div>
+                            <div class="mac-input-group">
+                                <label>Password</label>
+                                <input type="password" id="signup-password" required placeholder="Create password">
+                            </div>
+                            <button type="submit" class="mac-primary-btn full-width">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Profile Section (Hidden by default until logged in) -->
+                <div id="settings-section-profile" class="settings-section hidden">
+                    <div class="profile-card">
+                        <div class="profile-banner"></div>
+                        <div class="profile-content-wrapper">
+                            <div class="profile-avatar-wrapper">
+                                <div class="profile-avatar-container large">
+                                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar"
+                                        id="profile-avatar-preview">
+                                </div>
+                            </div>
+
+                            <div class="profile-header-center">
+                                <h2 id="display-name">User</h2>
+                                <p id="display-bio">Digital Explorer</p>
+                                <p id="display-profession" style="font-size: 0.9em; opacity: 0.7; margin-top: 4px;"></p>
+                            </div>
+
+                            <form id="profile-form" class="profile-form-premium">
+                                <div class="mac-input-group">
+                                    <label>Display Name (Username)</label>
+                                    <input type="text" id="profile-name" disabled title="Username cannot be changed">
+                                </div>
+                                <div class="mac-input-group">
+                                    <label>Profession</label>
+                                    <input type="text" id="profile-profession" placeholder="Your profession">
+                                </div>
+                                <div class="mac-input-group">
+                                    <label>Bio</label>
+                                    <input type="text" id="profile-bio" placeholder="Short bio">
+                                </div>
+                                <div class="mac-input-group">
+                                    <label>Avatar IURL</label>
+                                    <input type="text" id="profile-avatar-url" placeholder="https://...">
+                                </div>
+
+                                <div class="profile-actions">
+                                    <button type="submit" class="mac-primary-btn">Save Changes</button>
+                                    <button type="button" id="btn-logout" class="mac-secondary-btn"
+                                        style="margin-left: 10px; background: rgba(255, 59, 48, 0.2); color: #ff453a;">Logout</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- General Section (Placeholder) -->
+                <div id="settings-section-general" class="settings-section hidden">
+                    <div class="placeholder-text">General settings coming soon...</div>
+                </div>
+
+                <!-- Display Section (Placeholder) -->
+                <div id="settings-section-display" class="settings-section hidden">
+                    <div class="placeholder-text">Display settings coming soon...</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Launchpad Overlay -->
+    <div id="launchpad-overlay" class="launchpad-overlay hidden">
+        <div class="launchpad-content">
+            <div class="launchpad-search">
+                <input type="text" placeholder="Search" id="launchpad-search-input">
+            </div>
+            <div class="apps-grid" id="launchpad-apps">
+                <!-- Apps injected here -->
+            </div>
+            <div class="launchpad-footer">
+                <button id="btn-add-app" class="glass-btn">Add App</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Modal (Add/Edit) -->
+    <div id="app-modal" class="modal-overlay hidden">
+        <div class="modal-window glass-panel">
+            <h3 id="modal-title">Add Application</h3>
+            <form id="app-form">
+                <input type="hidden" id="app-id">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="app-name" required placeholder="e.g. YouTube">
+                </div>
+                <div class="form-group">
+                    <label>URL</label>
+                    <input type="url" id="app-url" required placeholder="https://youtube.com">
+                </div>
+                <div class="form-group">
+                    <label>Icon URL</label>
+                    <input type="url" id="app-icon" placeholder="Image URL (optional)">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-modal" class="glass-btn secondary">Cancel</button>
+                    <button type="submit" class="glass-btn primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Context Menu -->
+    <div id="context-menu" class="context-menu hidden">
+        <div class="menu-option" id="ctx-edit">Edit</div>
+        <div class="menu-option danger" id="ctx-delete">Delete</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
